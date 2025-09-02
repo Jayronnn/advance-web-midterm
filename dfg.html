@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Stickman Shooter Game</title>
+<style>
+  body {
+    margin: 0;
+    background: #222;
+    overflow: hidden;
+    font-family: Arial, sans-serif;
+    color: white;
+    user-select: none;
+  }
+  #game {
+    position: relative;
+    width: 800px;
+    height: 400px;
+    margin: 20px auto;
+    background: linear-gradient(to top, #333, #666);
+    border: 3px solid #555;
+    overflow: hidden;
+  }
+
+  /* Player stickman */
+  #player {
+    position: absolute;
+    bottom: 50px;
+    left: 50px;
+    width: 50px;
+    height: 150px;
+    z-index: 10;
+  }
+
+  /* Enemy stickman */
+  .enemy {
+    position: absolute;
+    bottom: 50px;
+    width: 50px;
+    height: 150px;
+    background: transparent;
+  }
+
+  /* Bullet */
+  .bullet {
+    position: absolute;
+    width: 12px;
+    height: 6px;
+    background: yellow;
+    border-radius: 3px;
+    box-shadow: 0 0 8px 2px yellow;
+  }
+
+  /* Basic stickman parts */
+  .head {
+    width: 30px;
+    height: 30px;
+    border: 3px solid white;
+    border-radius: 50%;
+    background: #222;
+    margin: 0 auto;
+  }
+  .body {
+    width: 8px;
+    height: 80px;
+    background: white;
+    margin: 0 auto;
+  }
+  .arm, .leg {
+    position: absolute;
+    width: 8px;
+    height: 50px;
+    background: white;
+    top: 40px;
+    transform-origin: top center;
+  }
+  .arm.left {
+    left: -24px;
+    transform: rotate(20deg);
+  }
+  .arm.right {
+    right: -24px;
+    transform: rotate(-20deg);
+  }
+  .leg.left {
+    bottom: 0;
+    left: -14px;
+    transform: rotate(10deg);
+  }
+  .leg.right {
+    bottom: 0;
+    right: -14px;
+    transform: rotate(-10deg);
+  }
+
+  /* Gun on player */
+  #player .arm.right {
+    position: relative;
+  }
+  #player .gun {
+    position: absolute;
+    width: 40px;
+    height: 12px;
+    background: #222;
+    border: 3px solid white;
+    border-radius: 4px;
+    top: 20px;
+    right: -42px;
+  }
+
+  /* Gun on enemies */
+  .enemy .arm.right {
+    position: relative;
+  }
+  .enemy .gun {
+    position: absolute;
+    width: 40px;
+    height: 12px;
+    background: #222;
+    border: 3px solid red;
+    border-radius: 4px;
+    top: 20px;
+    left: -42px; /* Enemies face left */
+  }
+
+  /* Game Over message */
+  #gameOver {
+    position: absolute;
+    top: 40%;
+    width: 100%;
+    text-align: center;
+    font-size: 48px;
+    color: red;
+    font-weight: bold;
+    display: none;
+    user-select: none;
+  }
+
+  /* Instructions */
+  #instructions {
+    text-align: center;
+    margin-top: 10px;
+  }
+
+</style>
+</head>
+<body>
+
+<div id="game">
+  <div id="player">
+    <div class="head"></div>
+    <div class="body"></div>
+    <div class="arm left"></div>
+    <div class="arm right">
+      <div class="gun"></div>
+    </div>
+    <div class="leg left"></div>
+    <div class="leg right"></div>
+  </div>
+  <div id="gameOver">GAME OVER<br><small>Refresh to restart</small></div>
+</div>
+<div id="instructions">
+  Use LEFT and RIGHT arrows to move. Press SPACE to shoot.
+</div>
+
+<script>
+  const game = document.getElementById('game');
+  const player = document.getElementById('player');
+  const gameOverText = document.getElementById('gameOver');
+
+  const gameWidth = game.clientWidth;
+  const gameHeight = game.clientHeight;
+
+  let playerX = 50; // initial player position
+  const playerWidth = 50;
+
+  let keys = {};
+  let bullets = [];
+  let enemies = [];
+  let enemySpawnInterval;
+  let gameRunning = true;
+
+  // Move player left/right
+  function movePlayer() {
+    if (keys['ArrowLeft']) {
+      playerX -= 7;
+      if (playerX < 0) playerX = 0;
+    }
+    if (keys['ArrowRight']) {
+      playerX += 7;
+      if (playerX > gameWidth - playerWidth) playerX = gameWidth - playerWidth;
+    }
+    player.style.left = playerX + 'px';
+  }
+
+  // Shoot bullet
+  function shoot() {
+    if (!gameRunning) return;
+
+    // Bullet starts at player's gun tip
+    const bullet = document.createElement('div');
+    bullet.classList.add('bullet');
+    bullet.style.top = (gameHeight - 150 + 100) + 'px'; // roughly arm height
+    bullet.style.left = (playerX + playerWidth + 5) + 'px';
+    game.appendChild(bullet);
+
+    bullets.push({
+      element: bullet,
+      x: playerX + playerWidth + 5,
+      y: gameHeight - 150 + 100,
+      speed: 12
+    });
+  }
+
+  // Spawn enemy from right side
+  function spawnEnemy() {
+    if (!gameRunning) return;
+
+    const enemy = document.createElement('div');
+    enemy.classList.add('enemy');
+    enemy.style.bottom = '50px';
+    enemy.style.left = gameWidth + 'px'; // start outside right
+    enemy.style.width = '50px';
+    enemy.style.height = '150px';
+
+    // Add stickman parts
+    enemy.innerHTML = `
+      <div class="head"></div>
+      <div class="body"></div>
+      <div class="arm left"></div>
+      <div class="arm right"><div class="gun"></div></div>
+      <div class="leg left"></div>
+      <div class="leg right"></div>
+    `;
+
+    game.appendChild(enemy);
+
+    enemies.push({
+      element: enemy,
+      x: gameWidth,
+      y: 50,
+      width: 50,
+      height: 150,
+      speed: 3 + Math.random() * 2 // random speed 3-5
+    });
+  }
+
+  // Game loop
+  function gameLoop() {
+    if (!gameRunning) return;
+
+    movePlayer();
+
+    // Move bullets
+    bullets.forEach((bullet, index) => {
+      bullet.x += bullet.speed;
+      if (bullet.x > gameWidth) {
+        // Remove bullet offscreen
+        bullet.element.remove();
+        bullets.splice(index, 1);
+      } else {
+        bullet.element.style.left = bullet.x + 'px';
+      }
+    });
+
+    // Move enemies
+    enemies.forEach((enemy, index) => {
+      enemy.x -= enemy.speed;
+      if (enemy.x + enemy.width < 0) {
+        // Enemy passed player - Game Over
+        endGame();
+      } else {
+        enemy.element.style.left = enemy.x + 'px';
+      }
+    });
+
+    // Collision detection bullets <-> enemies
+    bullets.forEach((bullet, bIndex) => {
+      enemies.forEach((enemy, eIndex) => {
+        if (bullet.x + 12 > enemy.x && bullet.x < enemy.x + enemy.width &&
+            bullet.y > gameHeight - enemy.height - enemy.y && bullet.y < gameHeight - enemy.y) {
+          // Hit!
+          enemy.element.remove();
+          enemies.splice(eIndex, 1);
+
+          bullet.element.remove();
+          bullets.splice(bIndex, 1);
+        }
+      });
+    });
+
+    requestAnimationFrame(gameLoop);
+  }
+
+  function endGame() {
+    gameRunning = false;
+    gameOverText.style.display = 'block';
+  }
+
+  // Keyboard handlers
+  window.addEventListener('keydown', e => {
+    keys[e.key] = true;
+
+    if (e.code === 'Space') {
+      shoot();
+      e.preventDefault();
+    }
+  });
+  window.addEventListener('keyup', e => {
+    keys[e.key] = false;
+  });
+
+  // Spawn enemies every 1.2 seconds
+  enemySpawnInterval = setInterval(() => {
+    if (gameRunning) spawnEnemy();
+  }, 1200);
+
+  // Start game loop
+  gameLoop();
+</script>
+
+</body>
+</html>

@@ -162,14 +162,14 @@ hellow world
 //         echo is_numeric($c),"<br>";
 
 
-    $a = "jayron";
-    $b = 5;
-    $c = 4.24;
-    $d = (true);
-    $e = [1,2,3,4,"3"];
-    $f = new stdclass();
-    $g = null;
-    $h = fopen("php_practice.php", "r");
+    // $a = "jayron";
+    // $b = 5;
+    // $c = 4.24;
+    // $d = (true);
+    // $e = [1,2,3,4,"3"];
+    // $f = new stdclass();
+    // $g = null;
+    // $h = fopen("php_practice.php", "r");
 
 // //string casting 
 //      $a = (String)$a;
@@ -206,12 +206,10 @@ hellow world
 
 
 
-    //   float casting 
-    //  $a = (float) $a;
+    //   float casting  
+    //  $a =(float) $a;
     //  $b = (float)  $b;
-    //  $c = (float)  $c;
-    //  $d = (float)  $d;
-    //  $e = (float)  $e;
+    //  $c = (float)  $c; 
     //  $f = $f;
     //  $g = (float)  $g;
     //  $h = (float)  $h;
@@ -219,35 +217,136 @@ hellow world
 
     
 
-    //  // null casting 
-     $a = (unset) $a;
-     $b = (unset)  $b;
-     $c = (unset)  $c;
-     $d = (unset)  $d;
-     $e = (unset)  $e;
-     $f =  (unset)  $f;
-     $g = (unset)  $g;
-     $h = (unset)  $h;
+    // //  // null casting 
+    //  $a = (unset) $a;
+    //  $b = (unset)  $b;
+    //  $c = (unset)  $c;
+    //  $d = (unset)  $d;
+    //  $e = (unset)  $e;
+    //  $f =  (unset)  $f;
+    //  $g = (unset)  $g;
+    //  $h = (unset)  $h;
 
 
     
-       var_dump($a);
-    echo"<br>";
-    var_dump($b);
-    echo"<br>";
-    var_dump($c);
-    echo"<br>";
-    var_dump($d);
-    echo"<br>";
-    var_dump($e);
-    echo"<br>";
-    var_dump($f);
-    echo"<br>";
-    var_dump($g);
-    echo"<br>";
-    var_dump($h);
-    echo"<br>";
-    ?>
+    //    var_dump($a);
+    // echo"<br>";
+    // var_dump($b);
+    // echo"<br>";
+    // var_dump($c);
+    // echo"<br>";
+    // var_dump($d);
+    // echo"<br>";
+    // var_dump($e);
+    // echo"<br>";
+    // var_dump($f);
+    // echo"<br>";
+    // var_dump($g);
+    // echo"<br>";
+    // var_dump($h);
+    // echo"<br>";
+    
+    // $pi = pi();
+    // echo  $pi, "<br>";
+
+
+    //     $minnum = min(12,43,43,65,76);
+    //     $maxnum = max(12,43,43,65,76);
+    //     echo $minnum, "<br>";
+    //     echo $maxnum, "<br>";
+         
+    //     $num = 5; 
+    //     echo(abs($num)), "<br>";
+        
+    //     $sqrut = 90;
+    //     echo(sqrt($sqrut)), "<br>";
+        
+    //       $rounded = round(3.64,);
+    //     echo $rounded, "<br>";
+
+    //     echo PHP_INT_MAX, "<br>";
+    //       echo PHP_INT_MIN, "<br>";
+        
+    //     echo rand(), "<br>";
+
+    //     echo rand(5, 1);
+
+
+   // // php constant / define
+
+   
+        // addition
+//    echo 5+3+4+6,"<br>";
+// //    combinatin sub and add
+// //    subtration
+//      echo 5-6,"<br>";
+//      echo   7-2+3, "<br>"; // pemdas daw
+
+//      //multiplication
+//      echo 3535*45,"<br>";
+
+//      //division / quotient
+//      echo 32/ 435,"<br>";
+//      echo 6+12-4*123,"<br>";
+
+//     // md as
+//     echo 13+4 / 3 *43,"<br>";
+
+//     // exponent modulus
+// //     echo 6 % 3
+// $x= 5;
+// $x += 10;
+// echo $x,"<br>";
+
+
+// var_dump (6==6);
+// var_dump(6=='6');
+// var_dump(100==100);
+// var_dump(100!==100);
+// var_dump(199>43);
+// var_dump(199<43);
+// echo 1<=>1;
+// //    
+
+
+
+// var_dump(true and true);
+
+// var_dump(6 == '6' and 6>9 );
+// echo"<br>";
+
+// var_dump(true or true);
+// echo"<br>";
+
+// var_dump(false or true);
+// echo"<br>";
+// var_dump(false or false);
+// echo"<br>";
+
+// xor
+
+// var_dump(true xor true);
+//  echo"<br>";
+// var_dump(false xor true);
+//  echo"<br>";
+
+
+// var_dump(false xor true);
+//  echo"<br>";
+
+
+
+// var_dump(!false xor true);
+//  echo"<br>";
+
+//String operators 
+
+// echo "hello"."word";
+
+// $x = "hello";
+// $x = "worlddddddd!!";
+// $x = $x."word";
+   ?>
 
 </body>
 </html>
